@@ -1,0 +1,11 @@
+{
+    "version": "1.0.0",
+    "tasks": [
+        {
+            "label": "Sync to server",
+            "type": "shell",
+            "command": "rsync -avz --delete --exclude 'venv' --exclude '.env' --exclude '.git' --exclude '.DS_Store' ${workspaceFolder}/ root@8.138.251.245:/opt/smart-factory",
+            "problemMatcher": []
+        }
+    ]
+}

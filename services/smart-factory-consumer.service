@@ -1,0 +1,17 @@
+[Unit]
+Description=Smart Factory Kafka Consumer
+After=network.target postgresql.service
+
+[Service]
+Type=exec
+User=root
+Group=root
+WorkingDirectory=/opt/smart-factory
+Environment=PATH=/opt/smart-factory/bin
+Environment=PYTHONPATH=/opt/smart-factory
+ExecStart=/opt/smart-factory/venv/bin/python /opt/smart-factory/services/kafka_consumer.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

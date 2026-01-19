@@ -1,0 +1,22 @@
+[Unit]
+Description=Smart Factory Service
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/smart-factory
+Environment=PATH=/opt/smart-factory/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+EnvironmentFile=/opt/smart-factory/.env
+ExecStart=/opt/smart-factory/venv/bin/python /opt/smart-factory/smart_factory.py
+Restart=always
+RestartSec=10
+TimeoutStartSec=300
+TimeoutStopSec=60
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=smart-factory
+
+[Install]
+WantedBy=multi-user.target
